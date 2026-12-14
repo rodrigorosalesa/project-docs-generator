@@ -1,0 +1,96 @@
+# =====================================================================================
+# architecture.yaml - WHAT the system is made of and HOW the pieces talk to each other
+# =====================================================================================
+# Three lists:
+#   components  = the boxes   (every piece that runs, stores or calls something)
+#   datasets    = the data    (what information exists and where it is kept)
+#   flows       = the arrows  (who sends what to whom, in the order it happens)
+#
+# Read by: the technical design (components, data, "How it works"), the slides
+# ("How it works", "Components in detail"), and the diagram (boxes, icons, arrows).
+# This file says WHAT exists. WHERE things are drawn lives in diagrams/layout.yaml.
+# =====================================================================================
+
+
+# -------------------------------------------------------------------------------------
+# COMPONENTS - the boxes
+# -------------------------------------------------------------------------------------
+#   id           Short nickname, lowercase, used to refer to it in flows and the diagram.
+#                Letters, digits, - or _   e.g. api, jobs_queue, raw-store
+#   kind         What type of thing it is:
+#                  client    people or apps that use the system (users, other services)
+#                  gateway   entry points (load balancer, API gateway, CDN)
+#                  service   always-on application (API, web app)
+#                  worker    background process (queue consumer)
+#                  function  small event-driven code (Lambda, alarm, trigger)
+#                  pipeline  moves/transforms data on a schedule (Glue, Airflow DAG)
+#                  job       one-off or scheduled batch (training job, report)
+#                  model     ML / LLM model or endpoint (Bedrock, SageMaker, OpenAI)
+#                  store     keeps data (database, bucket, data lake)
+#                  queue     passes messages (SQS, Kafka, SNS)
+#                  external  system outside your control (SaaS, partner API, SES)
+#   name         Name people see on the diagram and in documents.
+#   runs_on      Where it runs: "ECS Fargate", "AWS Lambda", "DynamoDB", "Amazon Bedrock"...
+#                Also used to pick the diagram icon.
+#   description  One line: what it does.                                     (optional)
+#   status       built | in_progress | planned                (optional, default built)
+#                In diagrams: built = solid, in_progress = dashed, planned = dotted.
+#   icon         Force a diagram icon when the guess from runs_on is wrong     (optional)
+#                (see `pdiagram icons` for the names).
+#   Anything else you add (schedule, model, prompt, owner...) is kept and shown in Word documents.
+
+components: []
+# Example:
+#   - id: api
+#     kind: service
+#     name: Notify API
+#     runs_on: ECS Fargate
+#     description: Validates requests and queues them
+#   - id: summariser
+#     kind: model
+#     name: Daily summariser
+#     runs_on: Amazon Bedrock
+#     model: claude-sonnet-5-5
+#     status: planned
+
+
+# -------------------------------------------------------------------------------------
+# DATASETS - the data
+# -------------------------------------------------------------------------------------
+#   id              Short nickname, lowercase (e.g. message_record).
+#   description     What the data is.
+#   format          JSON, parquet, CSV, DynamoDB item...                      (optional)
+#   classification  public | internal | confidential | restricted, plus notes
+#                   such as "contains personal data".                         (optional)
+#   stored_in       Component ids that keep it, e.g. [messages_table].        (optional)
+#   retention       How long it is kept, e.g. "90 days".                      (optional)
+
+datasets: []
+# Example:
+#   - id: message_record
+#     description: Email content plus delivery status
+#     format: DynamoDB item
+#     classification: internal (may contain personal data)
+#     stored_in: [messages_table]
+#     retention: 90 days
+
+
+# -------------------------------------------------------------------------------------
+# FLOWS - the arrows, in the order things happen
+# -------------------------------------------------------------------------------------
+# Write them as the story of one request or one batch run, step by step.
+# Their order becomes the numbering in "How it works" and on the diagram.
+#   id       Short name for the flow, lowercase (e.g. store_record). The diagram's story
+#            (diagrams/layout.yaml) refers to flows by this name, so flows can be added
+#            or reordered without breaking it.
+#   from     Component id where it starts.
+#   to       Component id it goes to.
+#   label    Short verb phrase: what happens ("POST /emails", "Store record").
+#   data     Dataset id that travels on this arrow.                           (optional)
+#   status   built | in_progress | planned                (optional, default built)
+
+flows: []
+# Example:
+#   - {id: request, from: client, to: api, label: "POST /emails over HTTPS"}
+#   - {id: store_record, from: api, to: messages_table, label: Store record, data: message_record}
+#   - {id: summarise, from: api, to: summariser, label: Summarise day, status: planned}

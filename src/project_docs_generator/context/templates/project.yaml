@@ -1,0 +1,37 @@
+# =====================================================================================
+# project.yaml - WHAT this project is and WHERE it stands right now
+# =====================================================================================
+# The first file anyone (or Claude) reads about the project. Keep it short.
+# Read by: pcontext summary, the Word documents (overview, status), the slides (title,
+# "where we are"), the diagram (title and subtitle).
+# =====================================================================================
+
+# Name of the project or service, as people say it.
+project: "{project}"
+
+# Team or role accountable for it (e.g. "Notify dev team"). Avoid personal names.
+owner: "{owner}"
+
+# WHAT IT IS - one paragraph: what it delivers, for whom, and roughly how.
+# Changes rarely (only when the scope changes).
+summary: >
+  What this project delivers, for whom, and how (one paragraph).
+
+# WHERE IT STANDS NOW - 2 to 5 sentences: what is built, what is in progress,
+# what is blocked (and on what), what is next.
+# Rewrite it on every refresh; never add dated entries here.
+# The history lives in log.yaml (and in git).
+state: >
+  Just started.
+
+# Code folders or files (relative to the repo) that this context describes,
+# e.g. [app, infra, Dockerfile]. When any of them changes after `last_reviewed`,
+# `pcontext check` warns that the context may be out of date.
+sources: []
+
+# Date the context was last checked against reality (YYYY-MM-DD).
+# Set it to today whenever you refresh the context.
+last_reviewed: {today}
+
+# Warn when the context has not been reviewed for this many days.
+stale_after_days: 14

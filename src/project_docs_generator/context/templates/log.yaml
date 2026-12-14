@@ -1,0 +1,58 @@
+# =====================================================================================
+# log.yaml - WHAT WAS DECIDED, WHAT IS UNKNOWN, WHAT IS LEFT TO DO
+# =====================================================================================
+# One dated list with three kinds of item:
+#   decision   something agreed       ("Use SQS between the API and the worker")
+#   question   something not known yet ("How long do we keep email bodies?")
+#   todo       work still to do       ("Route the DLQ alarm to on-call")
+#
+# Rules:
+#   - Never delete an item: close it (todo -> done, question -> answered,
+#     decision -> superseded). The log is the project's history.
+#   - Ids continue the sequence per type: D-001, D-002... / Q-001... / T-001...
+#
+# Read by: pcontext summary, the Excel export, the Word documents (decision log,
+# known gaps, release notes) and the slides (status, decisions, open questions).
+# =====================================================================================
+#
+# FIELDS
+#   id        D-001 (decision), Q-001 (question), T-001 (todo)
+#   type      decision | question | todo
+#   date      Day it was raised or decided (YYYY-MM-DD).
+#   text      The decision, the question, or the task, in one sentence.
+#   status    decision:  proposed | accepted | superseded | rejected
+#             question:  open | answered | dropped
+#             todo:      todo | doing | done | dropped
+#
+#   why            decision: the reason (shown next to it in documents).      (optional)
+#   superseded_by  decision: id of the decision that replaced this one.
+#   answer         question: the answer, once known.
+#   closed         Day a todo was done or a question answered (YYYY-MM-DD).
+#                  Release notes use it to list "completed since".
+#   source         Where it came from: a note in notes/ (file name without .md,
+#                  e.g. 2026-11-12-architecture-review), a ticket or a link.  (optional)
+#   note           Anything else worth knowing (who is waiting on whom...).   (optional)
+
+items: []
+# Examples:
+#   - id: D-001
+#     type: decision
+#     date: 2026-11-12
+#     text: Queue requests on SQS and send from a separate worker
+#     why: SES throttles; the queue gives retries and a dead-letter queue
+#     status: accepted
+#     source: 2026-11-12-architecture-review
+#
+#   - id: Q-001
+#     type: question
+#     date: 2026-11-12
+#     text: How long do we keep email bodies?
+#     status: answered
+#     answer: 90 days, then delete
+#     closed: 2026-11-20
+#
+#   - id: T-001
+#     type: todo
+#     date: 2026-11-12
+#     text: Route the DLQ alarm to on-call
+#     status: doing
