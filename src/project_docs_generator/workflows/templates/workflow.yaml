@@ -1,0 +1,50 @@
+# =====================================================================================
+# {name}.yaml - a WORKFLOW: who does what, in what order, and where it branches
+# =====================================================================================
+# Say only WHAT happens. How it looks (positions, sizes, colours, fonts) is fixed by
+# pworkflow and the brand, so every workflow looks the same.
+#
+#   pworkflow check {name}      is it complete and connected?
+#   pworkflow build {name}      draws {name}.drawio and {name}.png next to this file
+#
+# Used by: pslides (`type: workflow` slide) and pword (`workflows: [{name}]` in a product
+# plan or support runbook).
+# =====================================================================================
+#
+# TOP
+#   title     Shown above the diagram and as the slide / figure title.
+#   summary   One sentence. Becomes the caption in slides and documents.
+#   source    Where it came from: a note, the runbook, a meeting.               (optional)
+#
+# LANES (rows, top to bottom): who or what does the work. 2-5 is ideal, at most 6.
+#   id        short name used by the steps (lowercase, - or _)
+#   name      as people say it: "Your app", "On-call engineer", "Notify service"
+#   icon      optional: user, users, team, support, client, mobile, server, ... (pworkflow icons)
+#
+# STEPS (in order). Keep `text` short (under ~60 characters) and in plain language.
+#   id        short name other steps point to
+#   lane      which row it sits in
+#   text      what happens: "Check failed messages", "Approved?"
+#   type      step (default) | start | end | decision | wait | document
+#   after     the step(s) it comes after: one id, or a list where paths join [fix, deploy]
+#   label     text on the arrow from a decision: "Yes", "No", "Within 1 hour"
+#   next      only for loops: jump back to an EARLIER step (drawn dashed along the bottom)
+#   icon      optional icon on a step / wait / document: business (email, approve, reject, clock,
+#             calendar, ticket, chat, form, payment), generic (alarm, documents...) or AWS (sqs, ses...)
+#   component optional: a component id from architecture.yaml (uses its name and icon)
+#   log       optional: the log item behind this step, e.g. D-004
+# =====================================================================================
+
+title: "{title}"
+summary: "TODO: one sentence on what this workflow shows, for whom."
+
+lanes:
+  - {{id: requester, name: "TODO: who starts it", icon: user}}
+  - {{id: system, name: "TODO: the system or team that handles it", icon: server}}
+
+steps:
+  - {{id: start, lane: requester, type: start, text: "TODO: what starts it"}}
+  - {{id: handle, lane: system, text: "TODO: first thing that happens", after: start}}
+  - {{id: ok, lane: system, type: decision, text: "TODO: a question?", after: handle}}
+  - {{id: done, lane: requester, type: end, text: "TODO: the good outcome", after: ok, label: "Yes"}}
+  - {{id: retry, lane: system, text: "TODO: what happens otherwise", after: ok, label: "No", next: handle}}

@@ -1,0 +1,22 @@
+# The reference workflow drawn by `pworkflow sample`: every shape, branch and loop once.
+title: Email delivery
+summary: What happens when an internal app sends an email, and who steps in when it fails.
+
+lanes:
+  - {id: app, name: Your app, icon: client}
+  - {id: notify, name: Notify service, icon: server}
+  - {id: support, name: Support team, icon: support}
+
+steps:
+  - {id: ask, lane: app, type: start, text: "App asks to send an email"}
+  - {id: check, lane: notify, text: "Check the request", after: ask}
+  - {id: valid, lane: notify, type: decision, text: "Valid?", after: check}
+  - {id: reject, lane: app, type: end, text: "Told what to fix", after: valid, label: "No"}
+  - {id: queue, lane: notify, icon: sqs, text: "Queue it", after: valid, label: "Yes"}
+  - {id: send, lane: notify, icon: ses, text: "Send through Amazon SES", after: queue}
+  - {id: sent, lane: notify, type: decision, text: "Delivered?", after: send}
+  - {id: arrives, lane: app, type: end, text: "Email arrives", after: sent, label: "Yes"}
+  - {id: alert, lane: support, icon: alarm, text: "Alerted after 3 failed tries", after: sent, label: "No"}
+  - {id: wait, lane: support, type: wait, icon: clock, text: "Fix the cause", after: alert}
+  - {id: note, lane: support, type: document, icon: ticket, text: "Incident note", after: wait}
+  - {id: resend, lane: support, text: "Resend failed emails", after: wait, next: send}
