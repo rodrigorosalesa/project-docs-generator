@@ -1,0 +1,106 @@
+# THE BRAND. Every tool (pcontext export, pword, pslides) reads the brand/ folder of this repo:
+# whatever is in brand/ is the brand.
+#
+# Switch brand: replace the files in brand/ with the other brand's (then `pslides template` if it
+# has no template.pptx). Back to RR: copy brand-template/ into brand/ (it is a spare copy of this).
+# `pbrand check` tells you if anything is missing; `pbrand preview` builds samples to look at.
+#
+# Files in this folder:
+#   brand.yaml         this file
+#   wordmark.png       wide logo for white backgrounds (headers, document cover)
+#   wordmark-white.png wide logo for dark backgrounds (optional: made from wordmark.png if missing)
+#   symbol.png         square mark (cover, small logo on content slides)
+#   template.pptx      PowerPoint template (optional: `pslides template` generates it from this file)
+
+name: RR
+owner: Rodrigo Rosales
+footer: "Rodrigo Rosales"
+
+# Palette: the actual colours. Use any names you like.
+colors:
+  black: "#111111"
+  charcoal: "#3A3A3A"
+  grey: "#8A8A8A"
+  line_grey: "#D9D9D9"
+  light_grey: "#F2F2F2"
+  white: "#FFFFFF"
+  pine: "#1B5E45"        # dark green: the signature colour
+  fern: "#6FAE8C"        # mid green: charts, icons, accent lines on dark
+  mint: "#DDEEE4"        # light green: highlight fills
+  # status only (traffic light), deliberately not brand colours
+  green: "#2E9E5B"
+  blue: "#2F6FB0"
+  amber: "#E8A200"
+  red: "#C8372D"
+
+# Roles: what the tools ask for. Each points at a palette colour (or a #RRGGBB value).
+# The code only knows these names, so any brand works by remapping them.
+roles:
+  text: black            # body text, titles
+  muted: charcoal        # secondary text, subtitles
+  caption: grey          # captions, footers, closed items
+  line: line_grey        # table borders, separators
+  panel: light_grey      # card backgrounds, alternate table rows
+  primary: pine          # headings, rules under titles, bullets, emphasis
+  table_header: black    # table header rows
+  dark: black            # cover band, section and closing backgrounds
+  on_dark_muted: grey    # secondary text on dark backgrounds
+  highlight: pine        # "Today" line on timelines
+  light: white
+
+# Colours used one after another for cards, columns and process steps (white text sits on them).
+accents: [pine, black, charcoal, fern]
+
+# The rule under slide titles and on the document cover: one colour, or several for a gradient.
+rule: [pine]
+
+# STATUS COLOURS - the only place they are defined (pills, table cells, timeline bars, Excel).
+#   green = finished / met     blue = in progress     grey = planned / not started / dropped
+#   amber = open / attention   red = blocked
+status:
+  done: green
+  live: green
+  passing: green
+  on_track: green
+  in_progress: blue
+  planned: grey
+  dropped: grey
+  open: amber
+  waiting: amber
+  at_risk: amber
+  blocked: red
+  failing: red
+
+# Other words for a status. Matching ignores case, spaces and dashes ("Not met" -> not_met).
+status_aliases:
+  built: done
+  complete: done
+  completed: done
+  accepted: done
+  answered: done
+  met: passing
+  doing: in_progress
+  todo: planned
+  superseded: dropped
+  rejected: dropped
+  proposed: waiting
+  not_met: waiting
+  risk: at_risk
+
+fonts:
+  heading: Georgia       # serif headings: formal
+  heading_bold: false    # Georgia reads best regular
+  body: Calibri
+  code: Consolas
+
+logos:
+  wordmark: wordmark.png
+  wordmark_white: wordmark-white.png
+  symbol: symbol.png
+
+slides:
+  width_in: 13.333
+  height_in: 7.5
+  template: template.pptx
+  cover: stripes         # stripes (thin greens over a black band) | blocks (black band ending in green blocks)
+  stripes: [mint, fern, pine]   # light to dark, used by both covers and the slide footer
