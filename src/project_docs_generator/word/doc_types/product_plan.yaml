@@ -1,0 +1,41 @@
+# Product plan: what the product does, for whom, and what must be true before it is enabled.
+# Field reference: see technical_design.yaml.
+
+name: product_plan
+title: Product Plan
+description: What the product does, for whom, and the criteria to meet before it goes live.
+
+sections:
+  - title: Overview
+    parts:
+      - {heading: What it is, auto: summary}
+      - {heading: Problem it solves, field: problem, type: text, required: true,
+         hint: "2-3 sentences: the problem or need, and what happens today without this product."}
+      - {heading: Who it is for, field: users, type: text, required: true,
+         hint: "The teams or roles that use it, and how."}
+      - {heading: How it works, auto: workflows}
+
+  - title: Capabilities
+    parts:
+      - {field: capabilities, type: table, columns: [capability, description], required: true,
+         hint: "What the product does, one row per capability."}
+
+  - title: Out of Scope
+    parts:
+      - {field: out_of_scope, type: list,
+         hint: "Optional: what it deliberately does not do."}
+
+  - title: Go-Live Criteria
+    parts:
+      - {auto: go_live}
+      - {field: go_live, type: table, columns: [criterion, ref, met], required: true, render: false,
+         hint: "What must be true before it is enabled. `ref` links a log item (T-001, Q-002): met when that
+                todo is done / question answered / decision accepted. Without ref, set met: true/false."}
+
+  - title: Open Questions
+    parts:
+      - {auto: open_questions}
+
+  - title: Status and Next Steps
+    parts:
+      - {auto: state}

@@ -1,0 +1,39 @@
+# Release notes: what changed in one version.
+# `since` (YYYY-MM-DD) is the previous release date: decisions and completed todos from
+# the log after that date are listed automatically.
+# Field reference: see technical_design.yaml.
+
+name: release_notes
+title: Release Notes
+description: What changed in a release. For users, support and stakeholders.
+meta_required: [version, since]
+
+sections:
+  - title: Summary
+    parts:
+      - {field: summary, type: text, required: true,
+         hint: "2-3 sentences in plain language: what this release brings and who it affects."}
+
+  - title: What's New
+    parts:
+      - {field: new, type: list, hint: "New features or capabilities."}
+
+  - title: Changes
+    parts:
+      - {field: changes, type: list, hint: "Behaviour that works differently now. Mark breaking changes with BREAKING:."}
+
+  - title: Fixes
+    parts:
+      - {field: fixes, type: list, hint: "Bugs fixed."}
+
+  - title: Completed Work
+    parts:
+      - {auto: done_since}
+
+  - title: Decisions in This Release
+    parts:
+      - {auto: decisions_since}
+
+  - title: Known Issues
+    parts:
+      - {field: known_issues, type: list, hint: "Optional: problems users may still hit, with workarounds."}

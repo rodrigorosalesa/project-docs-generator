@@ -1,0 +1,43 @@
+# Support runbook: how to tell the service is healthy, and how to find and fix problems.
+# Written for support and on-call, who may not have built the service.
+# Field reference: see technical_design.yaml.
+
+name: support_runbook
+title: Support Runbook
+description: How to tell the service is healthy and how to diagnose and fix problems. For support and on-call.
+
+sections:
+  - title: Service Overview
+    parts:
+      - {auto: summary}
+      - {heading: Components, auto: components_brief}
+
+  - title: Health
+    parts:
+      - {field: health, type: text, required: true,
+         hint: "How to tell it is working: health endpoints, dashboards, key metrics and normal values."}
+
+  - title: Alarms
+    parts:
+      - {field: alarms, type: table, columns: [alarm, meaning, action], required: true,
+         hint: "One row per alarm: what fired, what it means, what to do first."}
+
+  - title: Troubleshooting
+    parts:
+      - {heading: Workflows, auto: workflows}
+      - {field: troubleshooting, type: sections, required: true,
+         hint: "One subsection per symptom (title = what you see), body = numbered steps to diagnose and fix."}
+
+  - title: Routine Operations
+    parts:
+      - {field: operations, type: sections,
+         hint: "Optional: deploy, roll back, restart, replay failed messages..."}
+
+  - title: Escalation
+    parts:
+      - {field: escalation, type: table, columns: [situation, contact], required: true,
+         hint: "Who to contact for what (teams or roles, channels)."}
+
+  - title: Appendix
+    parts:
+      - {heading: How a request flows, auto: flows}

@@ -1,0 +1,82 @@
+# Technical design: how the system is built and why.
+#
+# Each section has parts. A part is either
+#   auto:  filled from the project's context/ (see pword/render.py for the list)
+#   field: written in the document's content file (project-docs/word/technical_design.yaml)
+#          type: text | list | table | sections ; required: true/false ; hint: what to write
+# `when: model` / `when: pipeline` shows a section or part only if architecture.yaml
+# has a component of kind model / pipeline-or-job.
+
+name: technical_design
+title: Technical Design
+description: How the system is built and why. For engineers, architects and security reviews.
+
+sections:
+  - title: Overview
+    parts:
+      - {heading: What it is, auto: summary}
+      - {heading: Problem it solves, field: problem, type: text, required: true,
+         hint: "2-3 sentences: the problem or need this system addresses, and for whom."}
+
+  - title: Architecture
+    parts:
+      - {auto: diagram}
+      - {heading: Components, auto: components}
+      - {heading: How it works, auto: flows}
+
+  - title: Data
+    parts:
+      - {auto: datasets}
+      - {heading: Notes, field: data_notes, type: text,
+         hint: "Optional: retention, deletion, personal data, backups."}
+
+  - title: Detailed Design
+    parts:
+      - {field: design, type: sections, required: true,
+         hint: "One subsection per topic the project needs, e.g. API, worker and retries, deployment, monitoring."}
+
+      - {heading: Data Pipeline, when: pipeline, auto: pipelines}
+      - {heading: Data quality checks, level: 3, when: pipeline, field: pipeline_quality, type: text, required: true,
+         hint: "How bad or missing data is detected, and what happens then."}
+      - {heading: Failures, re-runs and backfill, level: 3, when: pipeline, field: pipeline_failures, type: text,
+         required: true, hint: "What happens when a run fails or is late; how to re-run past periods."}
+
+      - {heading: AI / Model, when: model, auto: models}
+      - {heading: Data sent to the model, level: 3, when: model, field: ai_data, type: text, required: true,
+         hint: "What goes into prompts (and whether it can contain personal or confidential data); prompt location."}
+      - {heading: Evaluation, level: 3, when: model, field: ai_evaluation, type: text, required: true,
+         hint: "How output quality was measured: dataset, metrics, results, acceptance threshold."}
+      - {heading: Guardrails and failure handling, level: 3, when: model, field: ai_guardrails, type: text,
+         required: true, hint: "What happens when the model is wrong, unavailable or makes things up."}
+      - {heading: Human review, level: 3, when: model, field: ai_human_review, type: text,
+         hint: "Optional: where a person checks or approves output."}
+
+  - title: Security
+    parts:
+      - {field: security, type: text, required: true,
+         hint: "Authentication, authorisation, encryption in transit and at rest, network exposure, secrets."}
+
+  - title: Known Gaps
+    parts:
+      - {auto: open_items}
+      - {heading: Risks, field: risks, type: list,
+         hint: "Optional: risks not already covered by an open question or todo."}
+
+  - title: Future Enhancements
+    parts:
+      - {auto: planned_components}
+      - {field: enhancements, type: list,
+         hint: "Optional: improvements for later that are not needed to go live."}
+
+  - title: Summary
+    parts:
+      - {field: summary, type: text, required: true,
+         hint: "Short close: where it stands and what is needed next (approvals, blockers)."}
+
+  - title: Appendix
+    parts:
+      - {heading: Decision log, auto: decisions}
+      - {heading: Glossary, field: glossary, type: table, columns: [term, meaning],
+         hint: "Optional: terms a reviewer may not know."}
+      - {heading: References, field: references, type: list,
+         hint: "Optional: links to repos, tickets, related documents."}
